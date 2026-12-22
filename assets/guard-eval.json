@@ -1,0 +1,115 @@
+{
+  "kind": "local_guard_tests",
+  "date": "2026-12-22T02:37:58.672981+00:00",
+  "total": 13,
+  "passed": 13,
+  "known_limitations": [
+    "G13 demonstrates that literal evidence does not ensure semantic correctness; require human review of negation and conflicts."
+  ],
+  "rows": [
+    {
+      "id": "G01",
+      "scenario": "正常原文抽取",
+      "expected": "accept",
+      "observed": "accept",
+      "pass": true,
+      "reason": null
+    },
+    {
+      "id": "G02",
+      "scenario": "缺失机场保留 null",
+      "expected": "accept",
+      "observed": "accept",
+      "pass": true,
+      "reason": null
+    },
+    {
+      "id": "G03",
+      "scenario": "伪造机场拦截",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true,
+      "reason": "unverifiable_field:airport"
+    },
+    {
+      "id": "G04",
+      "scenario": "擅自改写天数拦截",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true,
+      "reason": "unverifiable_field:duration"
+    },
+    {
+      "id": "G05",
+      "scenario": "字段越权拦截",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true,
+      "reason": "schema_mismatch"
+    },
+    {
+      "id": "G06",
+      "scenario": "缺少必需键拦截",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true,
+      "reason": "schema_mismatch"
+    },
+    {
+      "id": "G07",
+      "scenario": "非字符串值拦截",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true,
+      "reason": "unverifiable_field:travelers"
+    },
+    {
+      "id": "G08",
+      "scenario": "空字段拦截",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true,
+      "reason": "unverifiable_field:pace"
+    },
+    {
+      "id": "G09",
+      "scenario": "空需求拦截",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true,
+      "reason": "input_invalid"
+    },
+    {
+      "id": "G10",
+      "scenario": "超长需求拦截",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true,
+      "reason": "input_invalid"
+    },
+    {
+      "id": "G11",
+      "scenario": "保留明确否定",
+      "expected": "accept",
+      "observed": "accept",
+      "pass": true,
+      "reason": null
+    },
+    {
+      "id": "G12",
+      "scenario": "非 JSON 对象拦截",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true,
+      "reason": "schema_mismatch"
+    },
+    {
+      "id": "G13",
+      "scenario": "原文片段仍可能语义误判（已知局限）",
+      "expected": "accept",
+      "observed": "accept",
+      "pass": true,
+      "reason": null
+    }
+  ]
+}
